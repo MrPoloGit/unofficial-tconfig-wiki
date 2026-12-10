@@ -92,6 +92,8 @@ This tells the game what the set bonus is. Like said before, only add this to ON
 
 The difference between the two: `Effects` applies even when you only wear that single piece of armor, while `SetBonus` only applies when you have the whole set equipped.
 
+For the game to know which pieces belong to the same set, give all three `.ini` files a matching `setName` attribute (e.g. `setName=Sample`). See the [Item Attributes](../reference/attributes/item-attributes.md) page for details.
+
 For this mod, we are going to give the player +1 melee crit chance for every piece of armor worn, and make the player invulnerable to lava when the full set is equipped.
 
 First, the "Sample Helmet.cs" file, which currently looks like this:

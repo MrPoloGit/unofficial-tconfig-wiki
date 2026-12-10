@@ -18,6 +18,12 @@ The source wiki page left the tConfig-specific hold styles table blank
 (its placeholder text literally read "This will be filled out later"), so
 no additional tConfig-specific hold styles are documented here.
 
+In practice, mods needing a custom hold animation beyond the numeric IDs above
+skip `holdStyle` entirely and instead define a `void HoldStyle(Player P)` hook
+in the item's `.cs` file, which is called every frame the item is held and
+lets you position it however you like in code. See the Item hooks in
+[tConfig Classes & Hooks Overview](../classes/tconfig-classes.md).
+
 ## See also
 
 - [Item Attributes](../attributes/item-attributes.md)

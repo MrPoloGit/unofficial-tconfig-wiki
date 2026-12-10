@@ -13,6 +13,12 @@ item's `useStyle` attribute (see
 | 4 | Holding Up | Used for Life Crystals, Mana Crystals, Summoning Items. |
 | 5 | Holding Out | Used for Guns, Spellbooks, Drills, Chainsaws, Flails, Spears. |
 
+Mods needing a custom use animation beyond these hardcoded styles can define
+a `void UseStyle(Player P)` hook in the item's `.cs` file instead, which is
+called every frame the item is in use and lets you override the animation
+entirely in code. See the Item hooks in
+[tConfig Classes & Hooks Overview](../classes/tconfig-classes.md).
+
 ## See also
 
 - [Item Attributes](../attributes/item-attributes.md)

@@ -49,6 +49,7 @@ These are the attributes recognized on tConfig tiles, set either in the tile's `
 |---|---|---|
 | Light | float,float,float | Colored light that the tile emits (RGB values). Must have `Lighted=True` to have any effect. The values are effectively multipliers of the light emitted by a Torch. See the dedicated [Tile Light Attribute](light-attribute.md) page for full details and examples. |
 | code | string | Specify a specific `.cs` file for the tile. This can help you avoid needing to copy multiple `.cs` files for tiles with the exact same scripted functionality. (Note: the `.cs` file must be in the same directory as the tile, or the tile won't use its code.) |
+| alpha | int | The alpha blending value of the tile's sprite, mirroring the `alpha` attribute already documented for [Items](item-attributes.md), NPCs, and Projectiles. Confirmed in use (`alpha=0`) on Avalon's "Dragon Scale" and "Shadow Scale" tiles. |
 
 Example `Light` values:
 

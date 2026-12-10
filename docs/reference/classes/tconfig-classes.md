@@ -125,7 +125,7 @@ Defined in `Global\Player.cs`.
 - `void DrawAfterArms(Player P, SpriteBatch SP, ref Color Skin, ref Color Undershirt, ref Color Shirt, ref Color Armor)`
 - `void DrawBeforeWeapon(Player P, SpriteBatch SP, ref bool LetDraw, ref Color Weapon)`
 - `void DrawAfterWeapon(Player P, SpriteBatch SP, ref Color Weapon)`
-- `void AdjTile(Player P)` - lets players modify the `adjTiles` array every frame (usable from ModPlayer, and callable from items too).
+- `void AdjTiles(Player P)` - lets players modify the `adjTiles` array every frame (usable from ModPlayer, and callable from items too). Note: despite the array being named `adjTiles`, the hook itself is named `AdjTiles` (plural) - confirmed against Avalon's `Global\Player.cs`, which is the only real-world implementation found; a prior revision of this page spelled it `AdjTile` (singular), which does not match any working mod and will not be called by tConfig.
 - `void PreQuickBuff(Player P)`
 - `bool HeldItemEffects(Player P)` - Called on items the player has equipped, on buffs, and on the held item and the player itself. Return `false` to negate held vanilla item effects such as candle lights or torch lights.
 
@@ -181,6 +181,7 @@ Interfaces are defined through a class called `InterfaceObj`. They can include i
 - `bool CanPlaceSlot(int slotNum, Item mouseItem)` - return `true` to let the player place/pick up an item in the specified slot. `mouseItem` is the item currently held by the mouse.
 - `void PlaceSlot(int slotNum)` - Perform some action after an item has been placed or taken from the specified slot.
 - `void PostDraw(SpriteBatch SP)` - called after the interface is drawn.
+- `bool PreDrawSlot(SpriteBatch SP, int slot)` - called before the slot is drawn; the counterpart to `PostDrawSlot` below. Return `true` to let the slot draw normally, `false` to skip the default drawing (useful for swapping the slot's background texture/scale before it's drawn, as Avalon's `Global\GuiAccessorySlots.cs` does). Not previously documented anywhere on this wiki.
 - `void PostDrawSlot(SpriteBatch SP, int slot)` - called after the slot is drawn.
 
 Not part of the interface, but called reflectively (so it's optional):
@@ -245,6 +246,8 @@ Config.npcInterface.AddText("Result:", 140, 310, false, 0.9f);
   - `P` is the shooting player.
   - `CurrentState` is the current status of using ammo (return it unchanged to leave it as-is).
   - If called from an item that shoots ammo, `Counter` is the ammo item. If called from an ammo item, `Counter` is the shooting item.
+- `void HoldStyle(Player P)` - called every frame the item is held/selected, letting you override the vanilla hold-position logic entirely for your own custom holding animation (same pattern as the `holdStyle` ini attribute, see [List of Hold Styles](../lists/hold-styles.md), but implemented in code instead of picked by numeric ID). Confirmed in use by Avalon (`Ancient.cs`, `Quad Sunfury.cs`, `Shadow Mirror.cs`) - not previously documented anywhere on this wiki.
+- `void UseStyle(Player P)` - called every frame the item is in use, letting you override the vanilla use-animation logic entirely for your own custom use animation (same pattern as the `useStyle` ini attribute, see [List of Use Styles](../lists/use-styles.md), but implemented in code instead of picked by numeric ID). Confirmed in use by Avalon (`Focus Beam 2.cs`, `Quad Sunfury.cs`, `Starlight Cannon.cs`) - not previously documented anywhere on this wiki.
 - `void AffixName(ref string itemname, bool AfterPrefixing)` - Allows you to modify the item's display name, called twice: once before prefixing and once after.
 
 **For equipable items:**
@@ -256,7 +259,7 @@ Config.npcInterface.AddText("Result:", 140, 310, false, 0.9f);
 
 **For accessories:**
 
-- `bool AccCheck(Player P, slot i)` - allows overriding the "1 accessory of the same kind" rule. Return `true` to allow equipping the accessory in slot `i` (3-7), `false` otherwise.
+- `bool AccCheck(Player player, int slot)` - allows overriding the "1 accessory of the same kind" rule. Return `true` to allow equipping the accessory in slot `slot` (3-7), `false` otherwise. (Confirmed against Avalon's `Item\Item.cs`; a prior revision of this page had the parameter list as `Player P, slot i`, which is not valid C# - `slot` is not a type.)
 
 **For armor:**
 

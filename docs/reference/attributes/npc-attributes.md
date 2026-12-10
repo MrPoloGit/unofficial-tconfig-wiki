@@ -38,7 +38,12 @@ These are the attributes recognized on tConfig NPCs, set either in the NPC's `.i
 
 ## tConfig Attributes
 
-*No tConfig-specific attributes have been documented for NPCs yet.*
+| Name | Type | Description |
+|---|---|---|
+| hostile | bool | The NPC-side counterpart to the projectile `hostile` attribute (see [Projectile Attributes](projectile-attributes.md)): whether the NPC can damage other NPCs marked as friendly. Confirmed in use (set to `False`) on Avalon's "Navigator" town NPC, alongside `friendly=True`. |
+| dontTakeDamage | bool | Set to true to make the NPC immune to all damage. Confirmed in use on Avalon's "Oblivion Phase 1 Dead" and "UODead" (dead-body prop NPCs that linger after a boss fight). |
+| yoffset | int | A vertical pixel offset applied when drawing the NPC, letting its sprite be shifted up/down without changing its hitbox. Confirmed in use on Avalon's "Protector Wheel". |
+| [Buff Immunities] | | Section marker. Lets you make an NPC immune to specific buffs/debuffs **by name** instead of via the numeric `buffImmune` bool array above - e.g. `Confused=True` under a `[Buff Immunities]` section makes the NPC immune to Confusion. Shown by example (with no prose explanation) in the [Enemy NPC Tutorial](../../tutorials/enemy-npc.md); confirmed in heavy use across Avalon's NPCs (e.g. `Freeze=True`, `Poisoned=True`, `On Fire!=True`). |
 
 ## See also
 - [List of NPCs](../lists/npcs.md)

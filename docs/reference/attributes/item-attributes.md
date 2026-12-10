@@ -94,6 +94,21 @@ These are the attributes recognized on tConfig items, set either in the item's `
 | wet | bool | *undocumented* |
 | wetCount | byte | *undocumented* |
 | wornArmor | bool | *undocumented* |
+| manaRegen | int | Increases the player's mana regeneration rate while the item is held or equipped. Confirmed in use on Avalon's "Awakened Rose Bodyarmor" and "The Wizard's Hat". |
+| noGravity | bool | Set to true to make the item ignore gravity while on the ground (used by floating "soul"-like items, similarly to `Dust.noGravity`). Confirmed in use on Avalon's "Soul Essence" and "Soul of Blight"; see also the `pretendType`/`MovementType` floating-movement note on the [tConfig Classes](../classes/tconfig-classes.md) page. |
+
+## tConfig Attributes
+
+These are not listed in the original wiki's attribute table, but show up constantly across this wiki's own tutorials and in released mods (confirmed against Avalon v16.6). They are grouped here separately because, unlike the attributes above, they are tConfig-specific rather than inherited from vanilla Terraria.
+
+| Name | Type | Description |
+|---|---|---|
+| className | string | Tells tConfig which base class (`Item`, `Projectile`, `NPC`, `Tile`, `Buff`, ...) the `.ini` file's companion `.cs` code should be compiled against. Usually just matches the containing folder (e.g. `className=Item` for a file in the `Item` folder), but see the [Ammo Guide](../../tutorials/custom-ammo.md) for a case where a `Projectile`-folder `.ini` needs it set explicitly. Harmless (and commonly left in place by copy-paste) even on items with no `.cs` file at all. |
+| setName | string | Groups multiple armor pieces (helmet/body/legs) into the same named "set" for `SetBonus` purposes - pieces that share the same `setName` are treated as belonging to one set. Used throughout [How to Make Custom Armor](../../tutorials/custom-armor.md), but not previously mentioned on the [How to Make a New Armor Set](../../tutorials/custom-armor-set.md) page, which documents `SetBonus` itself without explaining how pieces are grouped. |
+| projectile | string | String-by-name equivalent of `shoot`: the name of the custom (or vanilla) projectile this item fires, instead of its numeric `type`. Used throughout the [Item & Projectile Tutorial](../../tutorials/item-and-projectile-tutorial.md) and [How to Make a Custom Magic Weapon](../../tutorials/custom-magic-weapon.md). |
+| createWallName | string | String-by-name equivalent of `createWall`: the name of the custom (or vanilla) wall this item places, instead of its numeric `type`. Used in the [Wall Tutorial](../../tutorials/wall-tutorial.md). |
+| useSoundName | string | String-by-name equivalent of `useSound`: the name of a custom sound effect (without the `.wav` extension) to play when the item is used, instead of a numeric built-in sound ID. Use one or the other, not both - see [Custom Sounds](../../tutorials/custom-sounds.md). |
+| buffName | string | String-by-name equivalent of `buffType`: the name of the custom (or vanilla) buff this item applies on use, instead of its numeric `type`. Confirmed in use throughout Avalon (e.g. "Attraction Potion", "Battlefront Potion", "Boost Potion"). |
 
 ## See also
 - [List of Items](../lists/items.md)
