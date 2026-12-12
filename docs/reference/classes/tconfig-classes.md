@@ -441,6 +441,7 @@ In the global code file (`NPC.cs`):
 - `NPC Config.npcDefs.byName["NPC Name"]` - get the custom NPC object by name.
 - `int npc.HasBuff(string buffname)` - returns the buff index of the requested buff, or `-1` if not found.
 - `bool NPC.AnyNPCs(string name)` - returns `true` if any NPC of that name exists in the world, `false` otherwise.
+- `npc.target` is a player index, or `255` when no player is targeted (`npc.TargetClosest(...)` sets it). Players are `0` to `254`, so `255` is not a real player; reading `Main.player[npc.target]` at 255 gives an inactive slot, and it may throw if the array is shorter (not checked here). Guard with `npc.target < 255` and `Main.player[npc.target].active` before using it. About 56 mods in the collection index `Main.player[npc.target]`, and only 12 of them check for 255 first.
 
 ### tConfig Custom Properties
 
@@ -535,7 +536,7 @@ See [Tile Class](tile-class.md) for the properties and methods of the underlying
 - `void Initialize(int x, int y)` - Called when the tile is placed, or when the world is loaded.
 - `void UseTile(Player player, int x, int y)` - Called when the player clicks on the tile.
 - `void PlaceTile(int x, int y)` - Called when a tile is placed.
-- `void KillTile(int x, int y, Player player)` - Called when a tile is destroyed.
+- `void KillTile(int x, int y, Player player)` - Called when a tile is destroyed. Jewelcrafting Mod, Jensen's Moon Mod and Poro's MWNN Mod instead define `void DestroyTile(int x, int y)` on some tiles, and the wiki doesn't list that name. Whether tConfig calls it is untested.
 - `void PreKillTile(ref int x, ref int y, ref bool LetContinue, ref bool fail, ref bool effectOnly, ref bool noItem, Player P)` - called on your tile before it executes any logic; you can change its X, Y, and so on, allowing high-level manipulation of its death. Not recommended for general use.
 - `bool StopKillTile(int x, int y)` - stop a tile from dying after it has dropped its particle effects, called after the `effectOnly`/`noItem` checks. Return `true` to stop `KillTile` there.
 - `bool CanDestroyTile(int x, int y)` - Return `true` if the tile can be destroyed, `false` otherwise. Useful for a chest you want to be indestructible while it contains items.
@@ -650,6 +651,8 @@ Each is described from how it's used, so treat the descriptions as untested.
 | `Config.syncedRand` | a `Random` object | Used by Awesome Christmas and Flashkirby's Mounts and Stuff for random values that need to match across clients and server (untested that it does). |
 | `Config.customNPCAmt`, `Config.customItemsAmt`, `Config.customWallAmt` | `int` | How many custom NPCs, items and walls exist. Used to size arrays such as `Main.maxNPCTypes + Config.customNPCAmt`. |
 | `Config.mods` | list of mod names | The index of a mod is its position here (see the `IndexOf` note in [Mod Anatomy](../../guides/mod-anatomy.md)). |
+| `Config.TrackConsole(modName, message, ticks)` | method | Shows a message on the in-game console for the given number of ticks (Portal Gun uses 60, Xbox Controller uses 120). Inferred from the calls (untested). |
+| `Config.PrintConsole(message)` | method | Prints a debug line; BaseMod uses it to log a path sync (inferred, untested). |
 
 ## See also
 

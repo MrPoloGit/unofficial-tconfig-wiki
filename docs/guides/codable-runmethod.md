@@ -128,12 +128,16 @@ signatures below are taken from the calls; the meaning of any unexplained argume
 - `Codable.RunSpecifiedMethod("name", ...)` runs a method on one object passed in. Used with
   `"building house"` by YYY Village and ZZZ village pillage 2.
 - `Codable.SaveCustomData(item, bw)` and `Codable.LoadCustomData(item, br, version, bool)` save and load
-  an item's custom data from its `Save`/`Load` hooks (about 50 calls each). The extra arguments in
-  `LoadCustomData(item, br, 5, true)` are not explained by the folder (untested).
+  an item's custom data from its `Save`/`Load` hooks (about 50 calls each). Most calls pass
+  `5, true` as the last two arguments (about 25 times), and some pass only the item and reader.
+  `5` looks like a save-format version and `true` is not explained by the folder; both are inferred
+  from the calls, not tested.
 - `Codable.InitTile(Vector2 position, tile)` sets up a tile at a position. `Codable.GetPos(Vector2)`
   returns a position as the code expects it (about 80 calls).
-- `Codable.globalRunKnowledge` is a `bool` that some mods set to `true` and `false` around their calls
-  (about 85 times). Its effect isn't documented here (untested).
+- `Codable.globalRunKnowledge` is a `bool` flag. Enchantment's Hero of Lumelia and The Bold set it to
+  `true` right after `Codable.LoadCustomData(...)` and before `RunMethod("Upgrade", ...)`, then set it
+  back to `false`. From that order, it appears to let a method run on an item whose custom data was just
+  loaded. That is inferred from the call order and untested.
 
 ## See also
 

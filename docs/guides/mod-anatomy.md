@@ -101,7 +101,7 @@ used from any file in the same mod:
   arrays. Achievements stores it and returns early on a non-dedicated-server
   run.
 - Some mods build their textures in a `static ModWorld()` constructor instead of `Initialize` (HP Bars and Shockah HP Bars do this). The constructor runs once when the class is first used, not each time a world loads. It returns early when `Main.dedServ` is true, so the server skips the texture work.
-- The name passed to `Config.mods.IndexOf` must match the mod's name exactly. Caster and YYY Ride 1337 use their folder names. YYY Ridable NPCs uses `"YYYRidable"`, but its folder is `YYY Ridable NPCs`, so the lookup probably returns -1 and its network messages may fail. Dual wielding uses `"Dual Wielding"` against a folder named `Dual wielding`, which is a capitalisation mismatch; whether the lookup is case-sensitive wasn't checked. Other names that have no top-level folder: `"Evil Bunny"` and `"Plane"` (both in Mystic Horizons, nested one level down) and `"Wandering Earth"` (Poro's MWNN Mod's Junkyard, no folder at all). Nested mods don't appear to be top-level entries, so these probably return -1. This was read from the source and wasn't tested in game.
+- The name passed to `Config.mods.IndexOf` must match the mod's name exactly. Caster and YYY Ride 1337 use their folder names. YYY Ridable NPCs uses `"YYYRidable"`, but its folder is `YYY Ridable NPCs`, so the lookup probably returns -1 and its network messages may fail. Dual wielding uses `"Dual Wielding"` against a folder named `Dual wielding`, which is a capitalisation mismatch; whether the lookup is case-sensitive wasn't checked. Revisory (a copy of the Dual Wielding code, in folder `Revisory`) also looks up `"Dual Wielding"`, so its network index belongs to a different mod or is -1. Other names that have no top-level folder: `"Evil Bunny"` and `"Plane"` (both in Mystic Horizons, nested one level down) and `"Wandering Earth"` (Poro's MWNN Mod's Junkyard, no folder at all). Nested mods don't appear to be top-level entries, so these probably return -1. This was read from the source and wasn't tested in game.
 - Caster's `ModWorld.Initialize()` takes no parameters. It finds its own index with `Config.mods.IndexOf("Caster")`, which is an alternative to the `modId` argument.
 - `ModPlayer.Initialize()` takes **no parameters** in Accessory Slots+ and Achievements. Experience is the exception: its `Global\Player.cs` has `public static void Initialize(int ModIndex)`, which is untested for whether tConfig passes the index.
   Achievements calls it from `CreatePlayer`. Accessory Slots+ calls it from `Load`
@@ -183,6 +183,17 @@ Choice setting (a dropdown), from Boss HP Bar. `choices` lists the options, each
 Accessory Slots+ reads the slot count in many places, including the array sizes
 set up in `Initialize`, `Save`, and `Load`. Any code that caches the count has to
 handle it changing.
+
+Three more `Settings` members appear in the collection. Their behaviour is inferred from how they're
+called, not tested:
+
+- `Settings.Initialized()` returns whether settings are ready. Stacks Up! checks it at the start of
+  `Item\Item.cs`'s `Initialize()` and returns early if it's false.
+- Xbox Controller Mod's `Settings.Clear()` in `LoadSettings()` is **not** tConfig's `Settings`. That
+  mod's `XInput` class has its own static `Settings` dictionary, which shadows the tConfig name inside
+  that class, so `Clear()` empties the mod's own dictionary. Don't read it as a tConfig call.
+- `Settings.currentSetting` is a dictionary for the setting being edited in a menu. Xbox Controller
+  writes `Settings.currentSetting["value"]` after a key press in the settings menu.
 
 ## Gore Textures Are Looked Up by Name
 
