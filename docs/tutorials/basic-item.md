@@ -13,10 +13,10 @@ A video tutorial, "Terraria tConfig Modding Tutorial 2 - Basic Item", originally
 
 The first thing we will need to do is make sure our mod environment is set up correctly so that tConfig will detect it. This guide assumes tConfig was installed correctly; you can refer to the [Install Guide](../getting-started/install-guide.md) for more info.
 
-1. Navigate to `C:\My Documents\My Games\Terraria\`.
+1. Navigate to `C:\Users\<you>\Documents\My Games\Terraria\`.
 2. There should be a folder inside called "Modpacks". Open this folder. If you do not have this folder, create a new folder called "Modpacks".
 3. Inside "Modpacks", create a new folder called whatever you want. This will be the name of your mod.
-4. Open the folder you just made. Create another one inside that one called "Item". It must be called "Item". The file path should now be: `C:\My Documents\My Games\Terraria\Modpacks\<modname>\Item\`
+4. Open the folder you just made. Create another one inside that one called "Item". It must be called "Item". The file path should now be: `C:\Users\<you>\Documents\My Games\Terraria\Modpacks\<modname>\Item\`
 
 ## Creating Our Item
 
@@ -68,8 +68,8 @@ Take a suitable picture and save it as "Electrum.png". Save it in the same folde
 There should now be two files:
 
 ```text
-C:\My Documents\My Games\Terraria\Modpacks\<modname>\Item\Electrum.ini
-C:\My Documents\My Games\Terraria\Modpacks\<modname>\Item\Electrum.png
+C:\Users\<you>\Documents\My Games\Terraria\Modpacks\<modname>\Item\Electrum.ini
+C:\Users\<you>\Documents\My Games\Terraria\Modpacks\<modname>\Item\Electrum.png
 ```
 
 Because we set `type=-1` above, tConfig will look for this .png file and use it in-game. You can use any .png image, but its name must match the item name.
@@ -80,7 +80,7 @@ Finally, we'll run the Modpack Builder that was included when you first installe
 
 Run it, and it will show a command prompt, displaying the current tConfig version. It will ask which mod you want to build (compile), with a number beside it. You should see the name of the folder you created. Type the number beside it (usually "1"), then press enter.
 
-It will then attempt to compile your mod into a working .exe and .obj file. If it doesn't work, it should give you a reason why, and you can look over the file to correct your mistakes. If nothing is showing up in the window, then chances are your folder structure is not set up correctly.
+It will then attempt to compile your mod into a working .exe and .obj file. (Some newer builds instead place a `<mod name>.dll` in the mod's own folder; the Avalon v1 and tlcmod-1.1 folders in this collection show this.) If it doesn't work, it should give you a reason why, and you can look over the file to correct your mistakes. If nothing is showing up in the window, then chances are your folder structure is not set up correctly.
 
 If everything works, then it will say "`<mod name>`.exe generated successfully!" in the window. At this point, you can run the game and go into the options menu to enable your mod. Make sure you hit "Reload Mods" so the data is actually loaded. Once you have enabled your mod, it will remain active until you disable it, so you do not need to reload it each time.
 

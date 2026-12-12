@@ -2,6 +2,10 @@
 
 These are the attributes recognized on tConfig items, set either in the item's `.ini` file or via item-scripting code.
 
+Recipe keys (`Amount`, `needWater`, `needLava`, `Items`, `Tiles`) go in a `[Recipe]` section, or `[Recipe2]`, `[Recipe3]` and so on for more recipes. They're listed with the other custom properties in the [Classes & Hooks reference](../classes/tconfig-classes.md#item) rather than in the tables below. Some mods write `knockback` in lowercase; the spelling used on this page and in most mods is `knockBack`.
+
+**Inheriting from another item (`parent`).** Paradise Lost sets `parent=_Parent Spell Token` (and similar) in 56 item files, and the parent `.ini` sits in the same `Item` folder under that name. Those parent files are templates, marked with `;; Inherit data` comments. This wiki's sources don't document how tConfig resolves `parent`, so treat this as the pattern mods use, not a guaranteed rule.
+
 ## Terraria Attributes
 
 | Name | Type | Description |
@@ -54,7 +58,7 @@ These are the attributes recognized on tConfig items, set either in the item's `
 | scale | float | A multiplier that scales the sprite's drawing size. A value of 1.0 makes it the same size as the sprite would normally be, while 2.0 is twice the size and 0.5 is half the size. (Default: `1`) |
 | shoot | int | The type of projectile to spawn when this item is used, based on that projectile's `type` attribute. See the [List of Projectiles](../lists/projectiles.md). If you want to spawn a custom projectile, see the [Item & Projectile Tutorial](../../tutorials/item-and-projectile-tutorial.md) for more information. |
 | stack | int | How many items are in the current stack. Will not exceed `maxStack`. See above for more information. (Default: `1`) |
-| toolTip | string | A line of text just below the item's name which appears when the mouse is hovering over it and the inventory is open. This usually lists things such as flavor text and the effects the item performs. You can specify up to 8 custom lines of text. |
+| toolTip | string | A line of text just below the item's name which appears when the mouse is hovering over it and the inventory is open. This usually lists things such as flavor text and the effects the item performs. You can specify up to 8 custom lines of text. Most mods write `toolTip` with a capital T, but some write `tooltip` in lowercase (Thorium Content Pack, Mystic Horizons, GodMode 3). Whether tConfig treats the two spellings the same is not confirmed (untested). |
 | toolTip2 | string | See above. |
 | toolTip3 | string | See above. |
 | toolTip4 | string | See above. |

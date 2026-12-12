@@ -30,7 +30,7 @@ To perform a clean uninstall of tConfig (to completely remove it from your syste
 ### Installing a Mod
 
 1. Download a Modpack for the mod you wish to use.
-2. Place the Modpack in `C:\My Documents\My Games\Terraria\ModPacks` (`C:\Users\[user name]\Documents\My Games\Terraria\ModPacks` on Windows 7).
+2. Place the Modpack in `C:\Users\[user name]\Documents\My Games\Terraria\ModPacks`.
 3. The mod is now installed, but it must be enabled.
 
 ### Enabling a Mod
@@ -41,7 +41,7 @@ To perform a clean uninstall of tConfig (to completely remove it from your syste
 
 ### Deleting a Mod
 
-1. Find the mod in the ModPack folder, located at `C:\My Documents\My Games\Terraria\ModPacks`.
+1. Find the mod in the ModPack folder, located at `C:\Users\[user name]\Documents\My Games\Terraria\ModPacks`.
 2. Delete the mod. It will no longer show in the options menu.
 
 Note: please be careful when deleting, as you may be unable to restore a deleted file.

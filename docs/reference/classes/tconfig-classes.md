@@ -31,7 +31,7 @@ A multiplayer PVP mod once demonstrated these networking capabilities in practic
 
 - `void Save(BinaryWriter writer)` - Save data to the player or world.
 - `void Load(BinaryReader reader, int version)` - Load data associated with the player or world.
-- `void Initialize(int modIndex)` - Called when the world or player is loaded. It is highly recommended that you write this method for resetting variables. If you don't, switching to a different world or player could result in unexpected behavior. The `modIndex` value is required for networking purposes.
+- `void Initialize(...)` - Called when the world or player is loaded. It is highly recommended that you write this method for resetting variables. If you don't, switching to a different world or player could result in unexpected behavior. The signature differs by class: `ModWorld` takes `Initialize(int modIndex)`, where the `modIndex` value is required for networking purposes; `ModPlayer` takes no parameters, `Initialize()` (Experience's `Global\Player.cs` uses `Initialize(int ModIndex)`, untested). Accessory Slots+, Achievements, Boss HP Bar, and Awesome Christmas use the `int` form for `ModWorld`. Caster's `ModWorld.Initialize()` takes no parameters and gets its index from `Config.mods.IndexOf("Caster")`.
 
 ## ModWorld
 
@@ -88,6 +88,7 @@ Defined in `Global\World.cs`.
 - `void PostUpdate()` - called after the game update, right before `Draw`.
 - `Vector2 TileCollision(Vector2 Result, Vector2 Position, Vector2 Velocity, int Width, int Height, bool fallThrough, bool fall2)` - return `Result` to not override the original `TileCollision` method, otherwise return anything else.
 - `void CraftItem(Recipe R, Item I, bool NewStack)` - called whenever an item is crafted, letting you run code on it at the moment of crafting (for example, logging whether you crafted it yourself, or engraving your name into it).
+- `bool SaveAndQuit()` - Defined by Awesome Christmas, which sets a flag and returns `true`. This wiki doesn't document when tConfig calls it or what returning `false` does.
 - `int OverrideItemRemove()` - return `0`-`199` to choose which item to replace when the world contains too many items, or return anything else if you removed items from the world manually and want tConfig to find the first available free slot.
 
 ## ModPlayer
@@ -97,6 +98,7 @@ Defined in `Global\Player.cs`.
 - `void UpdatePlayer(Player player)` - Called every tick.
 - `void CreatePlayer(Player player)` - Called when a Player instance is created. This is where it sets the player's default starting items.
 - `void PreUpdatePlayer(Player player)` - Called every tick, before the effects from items and buffs are applied.
+- `void DealtPVP(Player source, ref int damage, Player target)` - PvP hook called when the player damages another player; see the Item-section entry for `DealtPVP`. Achievements' `Global\Player.cs` uses `ref int damage` here, while the Item-section version below takes a plain `int`. Check which one your tConfig build expects.
 - `bool PreQuickHeal(Player P)` - Return `true` to call the regular Quick Heal, `false` otherwise.
 - `bool PreQuickMana(Player P)` - Return `true` to call the regular Quick Mana, `false` otherwise.
 - `bool PreQuickGrapple(Player P)` - Return `true` to call the regular Quick Grapple, `false` otherwise.
@@ -127,6 +129,9 @@ Defined in `Global\Player.cs`.
 - `void DrawAfterWeapon(Player P, SpriteBatch SP, ref Color Weapon)`
 - `void AdjTiles(Player P)` - lets players modify the `adjTiles` array every frame (usable from ModPlayer, and callable from items too). Note: despite the array being named `adjTiles`, the hook itself is named `AdjTiles` (plural) - confirmed against Avalon's `Global\Player.cs`, which is the only real-world implementation found; a prior revision of this page spelled it `AdjTile` (singular), which does not match any working mod and will not be called by tConfig.
 - `void PreQuickBuff(Player P)`
+- `bool PreDraw(Player player, SpriteBatch sp)` - Defined in `Global\Player.cs` by Revisory (returns `bool`). The folder doesn't show what the return value does for ModPlayer (untested); the Item section's `PreDraw` takes `(Player P, SpriteBatch SP, ref bool LetDraw)` instead.
+- `void FrameEffect(Player P)` - Defined in `Global\Player.cs` by YYY LOCKON. Same signature as the Item-section hook of this name; whether ModPlayer receives it is untested.
+- `void PostDraw(Player P, SpriteBatch SB)` - Defined in `Global\Player.cs` by Project-1.1. Same signature as the Item-section hook; whether ModPlayer receives it is untested.
 - `bool HeldItemEffects(Player P)` - Called on items the player has equipped, on buffs, and on the held item and the player itself. Return `false` to negate held vanilla item effects such as candle lights or torch lights.
 
 ### Useful method calls or variables
@@ -158,7 +163,7 @@ Defined in `Global\Generic.cs`.
 
 - `void OnLoad()` - Called after mods and content are loaded. Can be useful for loading texture packs.
 - `void OnUnload()` - useful for unloading content if you like to keep things super clean.
-- `void UpdateSpawn(Player P)` - Global method for changing spawn rates and various things. You can access variables such as `NPC.spawnRate` and `NPC.maxSpawns`.
+- `void UpdateSpawn()` - Global method for changing spawn rates and various things. The mods checked for this page (Final Cheat Menu 2, Jensen's Moon Mod, Poro's MWNN Mod) all define it with no parameters; older notes showed `UpdateSpawn(Player P)`. You can access variables such as `NPC.spawnRate` and `NPC.maxSpawns`.
 - `void ModifySpawnList(List<int> PossibleSpawns)` - modify the list to change what can be rolled for spawning.
 - `void ServerCommand(string text)` - use this to add server commands by reading the text sent to them. The method is called before the actual regular text parsing and does not stop it.
 - `void checkXMas()` - the regular method is skipped if this method is found.
@@ -168,7 +173,7 @@ Defined in `Global\Generic.cs`.
 - `void LoadCustomRecipes()`
 - `void OnRecipeRefresh()`
 
-`ModGeneric` does not have `Initialize`/`Save`/`Load` methods.
+Most mods don't define `Initialize`/`Save`/`Load` on `ModGeneric`. Never Enough Devices defines `public void Initialize()` in `Global\Generic.cs`, which sets timer textures; nothing in that mod calls it, so tConfig may be calling it (untested).
 
 ## Interfaces
 
@@ -211,15 +216,19 @@ Config.npcInterface.AddText("Result:", 140, 310, false, 0.9f);
 
 ## Item
 
+Methods in an `Item\Item.cs` file (the mod-wide file) apply to **every** item in that mod, not one. Per-item methods go in `Item\<ItemName>.cs`. Accessory Slots+ puts `AccCheck` in `Item\Item.cs` and Achievements puts `PostItemCheck` there. See [How a tConfig Mod Is Put Together](../../guides/mod-anatomy.md).
+
 **For everything:**
 
 - `void Initialize()`
+- `void PreItemCheck(Player player)` - The per-item counterpart to `PostItemCheck`. Some mods use a two-argument version, `PreItemCheck(Player P, int i)` (YYY Improved Mannequins, YYY DW 2), so check which one your build expects. YYY DW 2 writes its two-argument version in `Item\Item.cs`, which forwards the call to a `static` `ModPlayer.PreItemCheck(P, PID)` in `Global\Player.cs`. Poro's MWNN Mod (`Junkyard\Blade of Shadows1.cs`) and Silpm Mod (`Item\Adamantite Glaive.cs`) define it in item files. Poro's version sets `controlUseItem` and returns early in one branch. The exact timing isn't documented here.
+- `void PostItemCheck(Player player, int playerID)` - Defined in `Item\Item.cs`. Achievements uses it to check whether the player is holding certain items, such as the Magic Mirror, and returns early unless `player.whoAmi == Main.myPlayer`. The exact timing isn't documented here.
 - `void Save(BinaryWriter writer)` - Saves data, for either the world or the player. Also used to transfer data in multiplayer.
-- `void Load(BinaryReader reader, int version)` - Loads data for the world or the player. Also used to transfer data in multiplayer.
+- `void Load(BinaryReader reader, int version)` - Loads data for the world or the player. Also used to transfer data in multiplayer. Phantasmagorical Amplification's item files use the one-argument `void Save(BinaryWriter writer)` and `void Load(BinaryReader reader)`, and nothing in that mod calls them directly, so tConfig may accept the shorter form (untested).
 - `void PlayerGrab(Player player, int playerID, int itemIndex)` - Called when the item collides with the player. This is where health or mana crystals give the player health/mana, and normal items go into the player's inventory. Defining this method overrides the default behavior for normal items. `itemIndex` is the index into the `Main.item[]` array.
 - `bool OverrideItemGrab(Player P, int PlayerID, int ItemIndex)` - return `false` to call normal grabbing, otherwise `true`.
 - `bool OverrideItemVacuum(Player P, int PlayerID, int ItemIndex)` - return `true` to let the item be vacuumed even if you don't have enough inventory space (should be used with `PlayerGrab` or `OverrideItemGrab`).
-- `bool UpdateItem(int itemindex, ref bool LetUpdate, ref int MovementType, ref int LavaImmunity)`
+- `bool UpdateItem(int itemindex, ref bool LetUpdate, ref int MovementType, ref int LavaImmunity)` (Item Manager uses this form.) ZZZ WORLD SELF STACK instead defines `bool UpdateItem(Item I)` in `Item\Item.cs`, with one argument. Which form tConfig calls isn't documented here.
   - You can set `LetUpdate` to `false` to make the item not update naturally.
   - You can set `MovementType` to `0` (default) for normal behavior, `1` for floating movement like soul items, or anything else for neither.
   - You can set `LavaImmunity` to a value less than 0 to make the item always perish in lava, or greater than 0 to never perish in lava (0 is the default, where only rare items don't perish in lava).
@@ -240,7 +249,7 @@ Config.npcInterface.AddText("Result:", 140, 310, false, 0.9f);
 
 **For weapons:**
 
-- `void UseItemEffect(Player player, Rectangle rectangle)` - Used to create a visual effect, such as fire particles on a flame sword.
+- `void UseItemEffect(Player player, Rectangle rectangle)` - Used to create a visual effect, such as fire particles on a flame sword. Enchantment and Overhauled Enhancements define a third parameter, `void UseItemEffect(Player player, Rectangle rectangle, int lightLevel)`; the folder does not show whether tConfig passes that value (untested).
 - `bool UseAmmo(Player P, bool CurrentState, Item Counter)` - return `true` to use ammo, `false` otherwise. You could make a weapon not use ammo 33% of the time, or not use ammo under certain conditions.
   - Called on both the ammo being used for shooting and the item that shoots it. The ammo method is called first, then the shooting item's method.
   - `P` is the shooting player.
@@ -259,7 +268,7 @@ Config.npcInterface.AddText("Result:", 140, 310, false, 0.9f);
 
 **For accessories:**
 
-- `bool AccCheck(Player player, int slot)` - allows overriding the "1 accessory of the same kind" rule. Return `true` to allow equipping the accessory in slot `slot` (3-7), `false` otherwise. (Confirmed against Avalon's `Item\Item.cs`; a prior revision of this page had the parameter list as `Player P, slot i`, which is not valid C# - `slot` is not a type.)
+- `bool AccCheck(Player player, int slot)` - allows overriding the "1 accessory of the same kind" rule. Return `true` to allow equipping the accessory in slot `slot` (3-7), `false` otherwise. Slots 3-7 are vanilla armor/accessory slots. Mods that add their own slots pass them as negative numbers (`-slot - 1`), as Accessory Slots+ does; see [Mod APIs](../mod-apis.md#slot-numbers-for-accessory-hooks). (Confirmed against Avalon's `Item\Item.cs`; a prior revision of this page had the parameter list as `Player P, slot i`, which is not valid C# - `slot` is not a type.)
 
 **For armor:**
 
@@ -272,9 +281,9 @@ Config.npcInterface.AddText("Result:", 140, 310, false, 0.9f);
 - `void DamageNPC(Player myPlayer, NPC npc, ref int damage, ref float knockback)` - Called when an NPC is hit with the weapon. You can add buff effects here, alter the damage and knockback, or spawn items.
 - `void DealtNPC(Player myPlayer, NPC npc, double damage)` - Called after you damage an enemy; lets you see how much damage was dealt and perform some action.
 - `void DealtPlayer(Player myPlayer, double damage, NPC npc)` - Called after the player takes damage from an NPC.
-- `void DamagePVP(Player myPlayer, ref int damage, Player enemyPlayer)` - PvP method that lets you intercept damage taken and modify it.
+- `void DamagePVP(Player myPlayer, ref int damage, Player enemyPlayer)` - PvP method that lets you intercept damage taken and modify it. The Kase mod 3.9 uses a two-argument form on its item and projectile files, `void DamagePVP(ref int damage, Player enemyPlayer)` (untested which one tConfig calls).
 - `void DealtPVP(Player myPlayer, int damage, Player enemyPlayer)` - PvP method that lets you react to the total damage dealt to the enemy player.
-- `void OnSpawn(Player player, int id)` - called when the player respawns.
+- `void OnSpawn(Player player)` - called when the player respawns. Most mods in the folder use this one-argument form. Two mods use a two-argument version, `OnSpawn(Player player, int id)`.
 - `void FrameEffect(Player player)` - Similar to `PlayerFrame()`, but called for all items, buffs, etc. and doesn't care about set bonuses.
 - `void PreDraw(Player P, SpriteBatch SP, ref bool LetDraw)` - Called before `DrawPlayer`; set `LetDraw` to `true` to let it continue with `DrawPlayer()`, `false` otherwise.
 - `void PostDraw(Player player, SpriteBatch spriteBatch)` - called after `DrawPlayer`.
@@ -452,6 +461,8 @@ In the global code file (`NPC.cs`):
 
 There are separate methods for buffs on NPCs and buffs on the player.
 
+**Signatures vary between mods.** Most buffs use the one-argument form, such as `Effects(Player player)` and `NPCEffects(NPC npc)`, as in the [Custom Buff tutorial](../../tutorials/custom-buff.md). The lines below show the four-argument form, which a few mods use. `NPCEffectsEnd` is one argument in four mods and two in three. Check the mod you're reading before copying a signature.
+
 ### Called every tick
 
 - `void Effects(Player P, int buffIndex, int buffType, int buffTime)`
@@ -483,6 +494,8 @@ There are separate methods for buffs on NPCs and buffs on the player.
 ## Projectile
 
 - `void Initialize()`
+- `void PreKill()` - Called before the projectile is removed. Mods in the folder define it with no parameters (39 definitions across seven mods); the five-argument `PreKill` above is the player's, not the projectile's.
+- `void PostKill()` - Called after the projectile is removed. Mods in the folder define it with no parameters (25 definitions across seven mods).
 - `void AI()`
 - `bool PreAI()` - called before `AI()`; return `true` to execute `AI()`, `false` otherwise.
 - `void PostAI()` - called after `AI()`.
@@ -542,8 +555,10 @@ See [Tile Class](tile-class.md) for the properties and methods of the underlying
 - `static void SaveGlobal(BinaryWriter writer)` - Like `Save()`, but for static variables.
 - `static void LoadGlobal(BinaryReader reader, int version)` - Like `Load()`, but for static variables.
 - `void hitWire(int x, int y)` - called when a tile is activated by a wire.
-- `void UpdateFrame()`
-- `void Update()` - called every tick. Since it doesn't take coordinates as arguments, save the coordinates in `Initialize()` if you need them.
+- `void UpdateFrame(int x, int y)` - called when the tile's frame is updated. Several mods (Never Enough Devices, PASE TRAPS, Silpm Mod, ZZZZ Holo The Everything) use this coordinate form; no mod in the folder defines a zero-argument `UpdateFrame()`.
+- `void Update()` - called every tick. Takes no coordinates, so save the coordinates in `Initialize()` if you need them. Most mods use this form (Minecarts, Awesome Christmas, The Kase mod 3.9, YYY Holotiles Static Set).
+- `void Update(int x, int y)` - a coordinate form also found in the folder (Never Enough Devices, PASE TRAPS, Silpm Mod, ZZZZ WireStuff/Holo, YYY Holotiles Burst Diode). Use this if you need the tile's position each tick; both forms appear in working mods, so the exact rule for which one tConfig calls is not documented (untested).
+- `void AddLight(int x, int y, ref float r, ref float g, ref float b)` - changes the light a tile emits. See [Working with Wire](../../tutorials/working-with-wire.md) for an example.
 - `bool CheckTile(int x, int y)` - Overrides the normal `CheckTile` method. Check the consistency of tile types and frames. Return `true` if the check passes, `false` otherwise. **Note:** as of tConfig 23.1, this currently works backwards - `false` passes, `true` fails and destroys the tile.
 - `bool CheckPlaceTile(int x, int y)` - Overrides the normal `CheckPlaceTile` method. Checks the ground, ceiling, surrounding area, etc. to see if the tile can be placed. Return `true` if the check passes, `false` otherwise.
 - `bool CanExplode(int x, int y, int projectileType)` - Return `true` if the tile can be destroyed by an explosion, `false` otherwise. Only affects explosions from vanilla explosive projectiles, such as Bomb, Dynamite, Sticky Bomb, etc.

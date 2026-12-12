@@ -95,6 +95,8 @@ As mentioned above, use `Codable.customMethodRefReturn` instead if the return va
 
 This assumes `FileName.cs` is in the same directory as the `.cs` file where you put this line.
 
+**Nested includes.** Caster and YYYInterfaces include a file that itself contains `#INCLUDE` lines, such as `Spell\Lib\Include.cs`, which is pulled in from `Global\World.cs`. Its paths are written `"../Spell/Lib/Shortcut.cs"`, and those paths only exist when they're resolved from `Global\`, the folder of the top-level file. In the folders checked, every nested include resolves this way (24 of 24), and none resolve from the folder of the file that contains them. So for nested includes, write paths relative to the top-level file's folder. This was checked against the folder layout, not against the compiler.
+
 To include a file from another directory:
 
 ```csharp

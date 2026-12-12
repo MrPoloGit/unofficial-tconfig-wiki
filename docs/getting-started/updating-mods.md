@@ -4,14 +4,14 @@ This is a simple, clean tutorial on how to rebuild modpacks against the latest v
 
 ## Requirements
 
-- tConfig installed correctly and working. Note that tConfig might need to be run as an admin to install all the files correctly. Make sure you have `ModPack Builder.exe` in your main Terraria folder (generally `C:\Program Files\Steam\steamapps\common\terraria`) or a shortcut to it on your desktop (tConfig can create this automatically during installation).
+- tConfig installed correctly and working. Note that tConfig might need to be run as an admin to install all the files correctly. Make sure you have `ModPack Builder.exe` in your main Terraria folder (generally `C:\Program Files (x86)\Steam\steamapps\common\Terraria`) or a shortcut to it on your desktop (tConfig can create this automatically during installation).
 - The source files of the modpack you want to rebuild. You can't recompile a modpack without its sources. Sources can usually be found in the modpack's archive, or downloaded separately.
 
 ## Setting up the Environment
 
 The first thing you need to do is make sure your mod environment is set up correctly so that tConfig will detect it. This guide assumes tConfig was installed correctly; see the [Install Guide](install-guide.md) for more info.
 
-1. Navigate to `C:\My Documents\My Games\Terraria\`.
+1. Navigate to `C:\Users\<you>\Documents\My Games\Terraria\`.
 2. There should be a folder inside called `Modpacks`. Open it. If it doesn't exist, create a new folder with that name.
 3. Extract the mod's sources folder into the `Modpacks` folder. Sources can come as a separate download, or bundled inside the modpack itself. If a modpack has no separate sources folder, try opening its `.obj` file with WinRAR or a similar archive tool.
 
@@ -27,7 +27,7 @@ What you need to do now is drag the source folder into your `ModPacks` folder. A
 
    (The original guide included a screenshot of the `ModPacks` folder with the source folder added here.)
 
-3. With the source folder in your `ModPacks` folder, run the ModPack Builder and compile it. The ModPack Builder can be found in your Terraria main folder (`C:\Program Files\Steam\steamapps\common\terraria`) or through the desktop shortcut created during tConfig's installation.
+3. With the source folder in your `ModPacks` folder, run the ModPack Builder and compile it. The ModPack Builder can be found in your Terraria main folder (`C:\Program Files (x86)\Steam\steamapps\common\Terraria`) or through the desktop shortcut created during tConfig's installation.
 
    (The original guide included a screenshot of the ModPack Builder listing the source folder here.)
 

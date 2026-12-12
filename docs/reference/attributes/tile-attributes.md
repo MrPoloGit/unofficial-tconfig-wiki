@@ -18,6 +18,7 @@ These are the attributes recognized on tConfig tiles, set either in the tile's `
 | axe | float | A multiplier that affects how powerful an axe is at breaking this tile. |
 | hammer | float | A multiplier that affects how powerful a hammer is at breaking this tile. |
 | minPick | int | The minimum value an item's `pick` value must have to break this tile. See [Item Attributes](item-attributes.md) for more information. |
+| Pick | int | Set under `[Stats]` in Minecarts and Mystic Horizons (for example `Pick=50` on a rail). Not in the table above; how it differs from `minPick` is not confirmed by the folder (untested). |
 | minAxe | int | The minimum value an item's `axe` value must have to break this tile. See [Item Attributes](item-attributes.md) for more information. |
 | minHammer | int | The minimum value an item's `hammer` value must have to break this tile. See [Item Attributes](item-attributes.md) for more information. |
 | Lighted | bool | When true, the tile can emit light. The amount and color of light is controlled by the tConfig `Light` attribute (see the tConfig Attributes section below, and the dedicated [Tile Light Attribute](light-attribute.md) page); if it is not present, the tile emits no light. |
@@ -49,6 +50,7 @@ These are the attributes recognized on tConfig tiles, set either in the tile's `
 |---|---|---|
 | Light | float,float,float | Colored light that the tile emits (RGB values). Must have `Lighted=True` to have any effect. The values are effectively multipliers of the light emitted by a Torch. See the dedicated [Tile Light Attribute](light-attribute.md) page for full details and examples. |
 | code | string | Specify a specific `.cs` file for the tile. This can help you avoid needing to copy multiple `.cs` files for tiles with the exact same scripted functionality. (Note: the `.cs` file must be in the same directory as the tile, or the tile won't use its code.) |
+| PlaceOn | string | Space-separated list of the surfaces the tile can be placed on, e.g. `solid solidTop wall side`, `wall`. Used by Awesome Christmas, YYY Holotiles Static Set, ZZZZ Holo The Everything and ZZZZ WireStuff. The accepted words are not listed here (untested). |
 | alpha | int | The alpha blending value of the tile's sprite, mirroring the `alpha` attribute already documented for [Items](item-attributes.md), NPCs, and Projectiles. Confirmed in use (`alpha=0`) on Avalon's "Dragon Scale" and "Shadow Scale" tiles. |
 
 Example `Light` values:

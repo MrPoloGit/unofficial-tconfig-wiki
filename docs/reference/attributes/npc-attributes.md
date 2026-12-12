@@ -2,6 +2,10 @@
 
 These are the attributes recognized on tConfig NPCs, set either in the NPC's `.ini` file or via NPC-scripting code.
 
+Some `.ini` keys used by NPC mods are tConfig custom properties, not Terraria attributes, and aren't in the tables below. They're listed in the [Classes & Hooks reference](../classes/tconfig-classes.md#npc): `animationType`, `frameCount`, `soundHitName`, `soundKilledName`, `baseGravity`, `maxGravity`, `dontRelocate`, `dontDrawFace`, `dontDisplayLifeText`, and `texture`. Debuff immunities are set under `[Buff Immunities]`, for example `Confused=True`, as described in the table below.
+
+NPCs can also be spawned by name, `NPC.NewNPC(x, y, "Crystal Knight")`, as ZZZ Fighter does, in addition to the numeric type form.
+
 ## Terraria Attributes
 
 | Name | Type | Description |
@@ -43,6 +47,9 @@ These are the attributes recognized on tConfig NPCs, set either in the NPC's `.i
 | hostile | bool | The NPC-side counterpart to the projectile `hostile` attribute (see [Projectile Attributes](projectile-attributes.md)): whether the NPC can damage other NPCs marked as friendly. Confirmed in use (set to `False`) on Avalon's "Navigator" town NPC, alongside `friendly=True`. |
 | dontTakeDamage | bool | Set to true to make the NPC immune to all damage. Confirmed in use on Avalon's "Oblivion Phase 1 Dead" and "UODead" (dead-body prop NPCs that linger after a boss fight). |
 | yoffset | int | A vertical pixel offset applied when drawing the NPC, letting its sprite be shifted up/down without changing its hitbox. Confirmed in use on Avalon's "Protector Wheel". |
+| noFallDamage | bool | Used by Poro's MWNN Mod's NPC files (`noFallDamage=true` on Alpha). Its meaning isn't confirmed by any other mod in the folder (untested). |
+| canFloat, canDrown, canBounce | bool | Used by Poro's MWNN Mod's NPC files (for example `canFloat=true`, `canBounce=false`). Not confirmed by other mods (untested). |
+| hurtByTileType | hex | Used by Poro's MWNN Mod's NPC files (`hurtByTileType=0xaa`). Not confirmed by other mods (untested). |
 | [Buff Immunities] | | Section marker. Lets you make an NPC immune to specific buffs/debuffs **by name** instead of via the numeric `buffImmune` bool array above - e.g. `Confused=True` under a `[Buff Immunities]` section makes the NPC immune to Confusion. Shown by example (with no prose explanation) in the [Enemy NPC Tutorial](../../tutorials/enemy-npc.md); confirmed in heavy use across Avalon's NPCs (e.g. `Freeze=True`, `Poisoned=True`, `On Fire!=True`). |
 
 ## See also

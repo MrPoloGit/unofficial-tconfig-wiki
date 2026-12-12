@@ -2,6 +2,8 @@
 
 These are the attributes recognized on tConfig projectiles, set either in the projectile's `.ini` file or via projectile-scripting code.
 
+Two keys used in the mods checked aren't in the tables below. `frameOffsetX` and `frameOffsetY` appear in `.ini` files in the GodMode 3 folders (`Godly Smart Sphere Spawn.ini`), and Phlebas Moving Platforms sets `Config.projDefs.frameOffsetX[...]` in code, so they're likely projectile custom properties. Projectiles can also be created by name with `Projectile.NewProjectile(x, y, vx, vy, "Name", damage, knockback, owner)`, as Phlebas does; the examples on this wiki use the numeric type.
+
 ## Terraria Attributes
 
 | Name | Type | Description |
