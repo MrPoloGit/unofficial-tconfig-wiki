@@ -636,6 +636,21 @@ Recipe.AddSimpleRecipe("Lava Bottle", "Bottle", "@Lava")
   - `"@Lava"` - lava required nearby.
 - Ints - tile IDs required nearby.
 
+## Config fields used by mods
+
+These fields on `Config` appear in the mod collection's C# but aren't in the class sections above.
+Each is described from how it's used, so treat the descriptions as untested.
+
+| Field | Used as | What the code does with it |
+|---|---|---|
+| `Config.buffDefs.ID["Name"]` | dictionary of buff name to ID | Looked up by name, as with `itemDefs` and `wallDefs`. Final Cheat Menu 2 and Finaller Cheat Menu also iterate it with `.ID.dict`. |
+| `Config.wallDefs.ID["Name"]` | dictionary of wall name to ID | Looked up by name when setting `T.wall`. |
+| `Config.recipeByName` | `Add("name", recipe)` | Registers a recipe under a name. Used by Poro's MWNN Mod and a Recipe addon (12 calls). |
+| `Config.armorSets[itemName]` | lookup from item name to set | Used by Achievements and Shockah Achievements to check whether the three armour pieces are the same set. |
+| `Config.syncedRand` | a `Random` object | Used by Awesome Christmas and Flashkirby's Mounts and Stuff for random values that need to match across clients and server (untested that it does). |
+| `Config.customNPCAmt`, `Config.customItemsAmt`, `Config.customWallAmt` | `int` | How many custom NPCs, items and walls exist. Used to size arrays such as `Main.maxNPCTypes + Config.customNPCAmt`. |
+| `Config.mods` | list of mod names | The index of a mod is its position here (see the `IndexOf` note in [Mod Anatomy](../../guides/mod-anatomy.md)). |
+
 ## See also
 
 - [Main Class](main-class.md)

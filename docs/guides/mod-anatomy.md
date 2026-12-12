@@ -115,7 +115,7 @@ used from any file in the same mod:
 ## Settings.json
 
 `Settings.json` declares options that appear in the tConfig settings menu. Read
-them from code with `Settings.GetInt("name")`, `Settings.GetBool("name")`, or `Settings.GetChoice("name")`. `GetChoice` returns the chosen `value` string. Two more types appear in the folder: `keybind` (Magic Mirror Hotkey stores a key name such as `"Up"`, with `serverSynced: false`) and `string` (Life Bars' `testString`, default `"A"`). The `keybind` and `string` getters weren't traced here.
+them from code with `Settings.GetInt("name")`, `Settings.GetBool("name")`, `Settings.GetString("name")` (for `string` settings, 16 calls), or `Settings.GetChoice("name")`. `GetChoice` returns the chosen `value` string. Two more types appear in the folder: `keybind` (Magic Mirror Hotkey stores a key name such as `"Up"`, with `serverSynced: false`) and `string` (Life Bars' `testString`, default `"A"`). The `keybind` and `string` getters weren't traced here.
 
 Integer setting, from Accessory Slots+:
 

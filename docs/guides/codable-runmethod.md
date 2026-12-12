@@ -114,6 +114,27 @@ String Folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder
 
 Note: `Folder` here isn't a `string`, but a `String` - a meaningful difference in this context.
 
+## Other Codable helpers
+
+These show up often in the mod collection, but the earlier sections don't cover them. The
+signatures below are taken from the calls; the meaning of any unexplained argument is untested.
+
+- `Codable.RunPlayerMethod("Name", bool, Player, playerID)` runs a method on the player's
+  `ModPlayer` (31 calls). `RunPlayerMethodRef(...)` is the version that takes `ref` arguments, such as
+  `"DrawBeforeHead"`. The second argument is a `false` in every call seen; its meaning isn't confirmed.
+- `Codable.RunTileMethod(bool, Vector2 position, int tileType, "Name", args...)` runs a method on a custom
+  tile type. The result comes back in `Codable.customMethodReturn`. Used for `CanDestroyTile` and
+  `CanExplode`; the callers are Awesome Christmas, BaseMod and Never Enough Devices.
+- `Codable.RunSpecifiedMethod("name", ...)` runs a method on one object passed in. Used with
+  `"building house"` by YYY Village and ZZZ village pillage 2.
+- `Codable.SaveCustomData(item, bw)` and `Codable.LoadCustomData(item, br, version, bool)` save and load
+  an item's custom data from its `Save`/`Load` hooks (about 50 calls each). The extra arguments in
+  `LoadCustomData(item, br, 5, true)` are not explained by the folder (untested).
+- `Codable.InitTile(Vector2 position, tile)` sets up a tile at a position. `Codable.GetPos(Vector2)`
+  returns a position as the code expects it (about 80 calls).
+- `Codable.globalRunKnowledge` is a `bool` that some mods set to `true` and `false` around their calls
+  (about 85 times). Its effect isn't documented here (untested).
+
 ## See also
 
 - [How to Be Self-Sufficient (Finding Information Yourself)](finding-information.md)
