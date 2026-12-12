@@ -236,3 +236,28 @@ Seen in: Thorium (Dragon Hornet, Queen Bee). When you set an `ai[]` slot for a c
 - Is there a `Kill()` that changes the local player or the world? (see *`Kill()` runs on every client*)
 - Is `Debug` or any `Main.NewText` in an AI hook left on? (see *Debug output*)
 - Is a file opened with `FileMode.Create` for reading? (see *File and world operations*)
+
+## Parameters passed by value can't change the caller's value
+
+```csharp
+public void DealtPVP(double damage, Player enemyPlayer)
+{
+    damage = enemyPlayer.statDefense + projectile.damage;   // changes a local copy only
+}
+```
+
+Seen in: Obsidian Admiral (`DamagePVP(Player, int damage, Player)`), Battering Ram, Jousting Lance, Heat Lance, Red Mist Round, Anti Material Round. The assignment does nothing. If the hook is supposed to change the damage, the parameter must be `ref`, and the hook's signature must match the one tConfig calls (see *tconfig-classes.md*). Check which form is in use before you rely on the value.
+
+## Assignments to a copy of a struct
+
+```csharp
+ModGeneric.Pair<Vector2, int> pair = lockedBy[i];   // Pair is a struct: this is a copy
+pair.B = player.whoAmi;                             // the list entry is not changed
+```
+
+Seen in: Awesome Christmas (`Lock`, `Save`). Reading a struct out of a `List` or array gives you a copy. Assign back to the list (`lockedBy[i] = pair;`) or use a class if you need to change it in place.
+
+## More checklist items
+
+- Do any `DealtPVP`, `DamageNPC` or other hooks assign to a parameter without `ref`? (see *Parameters passed by value*)
+- Do you change a struct you read from a list or array? (see *Assignments to a copy of a struct*)
