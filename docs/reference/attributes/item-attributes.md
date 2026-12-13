@@ -4,6 +4,8 @@ These are the attributes recognized on tConfig items, set either in the item's `
 
 Recipe keys (`Amount`, `needWater`, `needLava`, `Items`, `Tiles`) go in a `[Recipe]` section, or `[Recipe2]`, `[Recipe3]` and so on for more recipes. They're listed with the other custom properties in the [Classes & Hooks reference](../classes/tconfig-classes.md#item) rather than in the tables below. Some mods write `knockback` in lowercase; the spelling used on this page and in most mods is `knockBack`.
 
+**Recipe layout is not settled.** The [custom armor set tutorial](../../tutorials/custom-armor-set.md) puts the ingredients in an `[Items]` section as `Name=count` lines, with `Amount` and `needWater` as keys inside `[Recipe]`. This page instead shows `Items=1 Name,2 Other` as a single key inside `[Recipe]`. Both are used in mods, and the loader's accepted form has not been confirmed. Mods that use other layouts (for example a `[Amount]` section with a `value=` key) are listed in the review notes, not documented here.
+
 **Inheriting from another item (`parent`).** Paradise Lost sets `parent=_Parent Spell Token` (and similar) in 56 item files, and the parent `.ini` sits in the same `Item` folder under that name. Those parent files are templates, marked with `;; Inherit data` comments. This wiki's sources don't document how tConfig resolves `parent`, so treat this as the pattern mods use, not a guaranteed rule.
 
 ## Terraria Attributes
